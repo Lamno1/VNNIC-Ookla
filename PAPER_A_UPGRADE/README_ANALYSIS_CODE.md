@@ -1,6 +1,6 @@
 # Analysis scripts: VNNIC i-Speed vs Ookla fixed broadband, 63 provinces, 2021-2024
 
-This folder holds the Python scripts used for the province-level comparison of the manuscript "Common Direction, Window-Dependent Rankings". It contains no manuscript and no reviews. It does contain the processed input tables, the boundary file and the reference outputs that the spatial block results need.
+This folder holds the Python scripts used for the province-level comparison. It contains no manuscript and no reviews. It does contain the processed input tables, the boundary file and the reference outputs that the spatial block results need.
 
 **Start with [`README_REPRODUCTION.md`](README_REPRODUCTION.md)** for the research-facing execution guide and [`RESULTS_MAP.md`](RESULTS_MAP.md) for manuscript-to-output traceability. From the repository root run `python PAPER_A_UPGRADE/reproduce.py --mode tables`, or choose `--mode full --workers 14` for the documented spatial simulations as well. The runner uses a new isolated directory and never seeds generated outputs from reference files.
 

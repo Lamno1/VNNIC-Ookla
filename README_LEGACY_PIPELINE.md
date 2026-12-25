@@ -4,7 +4,7 @@ These are historical instructions, not the entry point for the current manuscrip
 
 # VNNIC-Ookla Repository
 
-Data-acquisition and analysis code supporting *"Common Direction, Window-Dependent Rankings: A Multi-Level Comparison of VNNIC and Ookla Broadband Measurements in Vietnam, 2021–2024."*
+Data-acquisition and analysis code for a comparison of VNNIC and Ookla broadband data in Vietnam.
 
 **Current manuscript.** The analyses of the present manuscript, including the spatial block bootstrap, the coverage simulations and Table S34, are in `PAPER_A_UPGRADE/`. They run with relative paths from the files in this repository; start with [`PAPER_A_UPGRADE/README_REPRODUCTION.md`](PAPER_A_UPGRADE/README_REPRODUCTION.md) (environment, inputs, steps in order, run times and a comparison with the reported outputs) and see `PAPER_A_UPGRADE/README_ANALYSIS_CODE.md` for the layout.
 
