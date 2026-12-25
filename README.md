@@ -1,6 +1,6 @@
 # VNNIC–Ookla: reproducible analysis
 
-Code and processed inputs supporting *Common Direction, Window-Dependent Rankings: A Multi-Level Comparison of VNNIC and Ookla Broadband Measurements in Vietnam, 2021–2024*.
+Code and processed inputs for a comparison of VNNIC and Ookla broadband data in Vietnam.
 
 ## Current submission: start here
 
