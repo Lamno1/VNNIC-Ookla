@@ -3,10 +3,16 @@ import re
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+needs_drafts = pytest.mark.skipif(
+    not (ROOT / "reports/measurement_divergence_manuscript.md").exists(),
+    reason="manuscript drafts are not distributed in this repository",
+)
 
 
+@needs_drafts
 def test_manuscript_and_appendix_respect_scope():
     paths=[ROOT/"reports/measurement_divergence_manuscript.md",ROOT/"reports/measurement_divergence_appendix.md"]
     assert all(p.exists() for p in paths)

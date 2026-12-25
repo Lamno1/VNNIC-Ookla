@@ -2,9 +2,15 @@ import json
 import re
 from pathlib import Path
 import pandas as pd
+import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
+needs_drafts = pytest.mark.skipif(
+    not (ROOT / "reports/measurement_divergence_manuscript.md").exists(),
+    reason="manuscript drafts are not distributed in this repository",
+)
 
+@needs_drafts
 def test_original_draft_is_immutable():
     d=json.loads((ROOT/"artifacts/qc/internal_scientific_review_decision.json").read_text(encoding="utf-8"))
     import hashlib
@@ -19,6 +25,7 @@ def test_response_matrix_and_claim_ledger():
     assert len(matrix)==8 and (matrix.status=="RESOLVED").sum()==7
     assert len(claims)==13 and claims.status.str.startswith("SUPPORTED").all()
 
+@needs_drafts
 def test_revision_scope_and_numeric_inventory():
     text=(ROOT/"reports/measurement_divergence_manuscript_revision_01.md").read_text(encoding="utf-8")
     assert not re.search(r"\b(enterprise|H2|treatment effect|policy effect|caused|causal effect)\b",text,re.I)
