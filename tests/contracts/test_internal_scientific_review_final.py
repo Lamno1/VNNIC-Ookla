@@ -1,9 +1,15 @@
 import hashlib,json,re
 from pathlib import Path
 import pandas as pd
+import pytest
 ROOT=Path(__file__).resolve().parents[2]
+needs_drafts = pytest.mark.skipif(
+    not (ROOT / "reports/measurement_divergence_manuscript.md").exists(),
+    reason="manuscript drafts are not distributed in this repository",
+)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
+@needs_drafts
 def test_revision_01_preserved_and_revision_02_scoped():
     d=json.loads((ROOT/"artifacts/qc/internal_scientific_review_final_decision.json").read_text())
     r1=ROOT/"reports/measurement_divergence_manuscript_revision_01.md"; a=ROOT/"reports/archive/measurement_divergence_manuscript_revision_01_20260913.md"; r2=ROOT/"reports/measurement_divergence_manuscript_revision_02.md"
@@ -12,6 +18,7 @@ def test_revision_01_preserved_and_revision_02_scoped():
     text=r2.read_text(encoding="utf-8").lower()
     assert "connectivity inequality" not in text and "spatial inequality" not in text
 
+@needs_drafts
 def test_all_numeric_tokens_accounted_for():
     text=(ROOT/"reports/measurement_divergence_manuscript_revision_02.md").read_text(encoding="utf-8").split("## References",1)[0]
     prose="\n".join(line for line in text.splitlines() if not line.startswith("#"))

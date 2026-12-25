@@ -1,16 +1,23 @@
 import hashlib,json,re
 from pathlib import Path
+import pytest
 ROOT=Path(__file__).resolve().parents[2]
+needs_drafts = pytest.mark.skipif(
+    not (ROOT / "reports/measurement_divergence_manuscript.md").exists(),
+    reason="manuscript drafts are not distributed in this repository",
+)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def tokens(p):
     body=p.read_text(encoding="utf-8").split("## References",1)[0]
     prose="\n".join(x for x in body.splitlines() if not x.startswith("#"))
     return set(re.findall(r"(?<![\w])-?\d+(?:\.\d+)?",prose))
 
+@needs_drafts
 def test_revision_02_preserved():
     r2=ROOT/"reports/measurement_divergence_manuscript_revision_02.md"; a=ROOT/"reports/archive/measurement_divergence_manuscript_revision_02_20260913.md"
     assert sha(r2)==sha(a)
 
+@needs_drafts
 def test_revision_03_preserves_numbers_and_scope():
     r2=ROOT/"reports/measurement_divergence_manuscript_revision_02.md"; r3=ROOT/"reports/measurement_divergence_manuscript_revision_03.md"
     assert tokens(r2)==tokens(r3)
